@@ -1,4 +1,4 @@
-# Unreleased
+# 6.0.0
 
 - **Breaking**: `Key.stretch` now requires `salt`. Omitting it used to generate a random salt that was never returned, so the key could not be derived again. Generate one with `SecureRandom(16).bytes` and store it alongside the ciphertext.
 
