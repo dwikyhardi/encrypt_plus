@@ -122,10 +122,13 @@ class Key extends Encrypted {
   /// sensitive data prefer passing an even higher value. The previous defaults
   /// (HMAC-SHA1 with only 100 iterations) were far too weak and made
   /// password-derived keys trivial to brute-force.
+  ///
+  /// [salt] should be random and unique per password, e.g.
+  /// `SecureRandom(16).bytes`. It is not secret, but it must be stored: the
+  /// same key can only be derived again with the same salt and
+  /// [iterationCount].
   Key stretch(int desiredKeyLength,
-      {int iterationCount = 600000, Uint8List? salt}) {
-    salt ??= SecureRandom(desiredKeyLength).bytes;
-
+      {required Uint8List salt, int iterationCount = 600000}) {
     final params = Pbkdf2Parameters(salt, iterationCount, desiredKeyLength);
     final pbkdf2 = PBKDF2KeyDerivator(Mac('SHA-256/HMAC'))..init(params);
 

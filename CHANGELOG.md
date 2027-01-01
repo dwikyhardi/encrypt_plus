@@ -1,3 +1,7 @@
+# 6.0.0
+
+- **Breaking**: `Key.stretch` now requires `salt`. Omitting it used to generate a random salt that was never returned, so the key could not be derived again. Generate one with `SecureRandom(16).bytes` and store it alongside the ciphertext.
+
 # 5.0.5
 
 - Packaging: renamed the package to `encryptor_plus` (import as `package:encryptor_plus/encrypt.dart`).
